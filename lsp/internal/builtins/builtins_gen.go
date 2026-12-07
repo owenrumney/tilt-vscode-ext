@@ -6,7 +6,7 @@
 package builtins
 
 // TiltVersion is the Tilt release the table describes.
-const TiltVersion = "v0.37.8"
+const TiltVersion = "v0.38.0"
 
 // Symbols is keyed by qualified name: "local_resource", "os.path.abspath".
 var Symbols = map[string]Symbol{
@@ -91,9 +91,9 @@ var Symbols = map[string]Symbol{
 		Namespace: "",
 		Kind:      KindFunc,
 		Returns:   "None",
-		Doc:       "Overrides Tilt telemetry.\n\nBy default, Tilt does not send telemetry. After you successfully run a Tiltfile,\nthe Tilt web UI will nudge you to opt in or opt out of telemetry.\n\nThe Tiltfile can override these telemetry settings, for teams\nthat always want telemetry enabled or disabled.",
+		Doc:       "Overrides Tilt telemetry.\n\nTilt only sends telemetry if the `TILT_ANALYTICS_URL` environment variable is\nset to the address of a telemetry server.\n\nWhen it is set, the Tiltfile can override each user's telemetry opt-in or opt-out,\nfor teams that always want telemetry enabled or disabled.",
 		Params: []Param{
-			{Name: "enable", Type: "bool", Doc: "if true, telemetry will be turned on. If false, telemetry will be turned off."},
+			{Name: "enable", Type: "bool", Doc: "if true, telemetry will be turned on when `TILT_ANALYTICS_URL` is set. If false, telemetry will be turned off."},
 		},
 	},
 	"blob": {
