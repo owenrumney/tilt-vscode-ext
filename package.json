@@ -330,7 +330,7 @@
   },
   "dependencies": {
     "vscode-languageclient": "^10.1.2",
-    "ws": "^8.18.0"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
